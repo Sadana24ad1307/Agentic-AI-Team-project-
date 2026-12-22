@@ -1,0 +1,13 @@
+{
+  "mode": "recovery",
+  "result": "PASS",
+  "frames": 2348,
+  "elapsed_seconds": 180.0140672,
+  "mean_inference_ms": 37.0219653321976,
+  "verified_takes": 3,
+  "verified_crops": 3,
+  "mjpeg_retries": 1,
+  "verified_recoveries": 1,
+  "takes_after_recovery": 2,
+  "errors": []
+}

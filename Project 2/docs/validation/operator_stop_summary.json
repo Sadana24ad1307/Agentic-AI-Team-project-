@@ -1,0 +1,10 @@
+{
+    "stop_reason":  "operator stop",
+    "verified_takes":  2,
+    "verified_crops":  2,
+    "result":  "PASS",
+    "actual_seconds":  16.001373,
+    "frames":  147,
+    "configured_seconds":  5400,
+    "automation":  "READ ONLY"
+}

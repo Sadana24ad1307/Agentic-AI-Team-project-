@@ -1,1 +1,44 @@
-{"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","required":["enable"],"additionalProperties":false,"properties":{"enable":{"type":"boolean","description":"Explicitly allow scoped crop and take writes; false is read-only."},"seconds":{"type":"integer","minimum":30,"maximum":600,"default":180},"roi":{"type":"array","minItems":4,"maxItems":4,"items":{"type":"number","minimum":0,"maximum":1},"description":"Optional normalized x1,y1,x2,y2 stage region."},"fixed_roi":{"type":"boolean","default":false,"description":"Keep the optional region across camera cuts."}}}
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "enable",
+    "source"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "enable": {
+      "type": "boolean",
+      "description": "Explicitly allow scoped crop and take writes; false is read-only."
+    },
+    "seconds": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 28800,
+      "default": 180
+    },
+    "roi": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "description": "Optional normalized x1,y1,x2,y2 stage region."
+    },
+    "fixed_roi": {
+      "type": "boolean",
+      "default": false,
+      "description": "Keep the optional region across camera cuts."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$",
+      "description": "Existing GodwinMix video source ID, not URL. All three dedicated Lane 1 AI scenes must contain only this same source."
+    }
+  }
+}

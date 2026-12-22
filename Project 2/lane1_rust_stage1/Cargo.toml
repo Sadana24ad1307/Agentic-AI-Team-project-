@@ -18,6 +18,8 @@ godwinmix-sdk = { path = "../crates/godwinmix-sdk", default-features = false, op
 
 [features]
 native-service = ["dep:godwinmix-sdk"]
+# Deliberately not enabled in the production release.
+qa-recovery = []
 
 [[bin]]
 name = "lane1_service"

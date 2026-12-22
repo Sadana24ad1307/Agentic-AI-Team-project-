@@ -1,0 +1,13 @@
+{
+  "mode": "soak",
+  "result": "PASS",
+  "frames": 781,
+  "elapsed_seconds": 60.0692634,
+  "mean_inference_ms": 48.15388386683743,
+  "verified_takes": 2,
+  "verified_crops": 7,
+  "mjpeg_retries": 0,
+  "verified_recoveries": 0,
+  "takes_after_recovery": 0,
+  "errors": []
+}

@@ -1,0 +1,13 @@
+{
+  "mode": "read-only",
+  "result": "PASS",
+  "frames": 333,
+  "elapsed_seconds": 30.0379319,
+  "mean_inference_ms": 57.45283303303299,
+  "verified_takes": 0,
+  "verified_crops": 0,
+  "mjpeg_retries": 0,
+  "verified_recoveries": 0,
+  "takes_after_recovery": 0,
+  "errors": []
+}

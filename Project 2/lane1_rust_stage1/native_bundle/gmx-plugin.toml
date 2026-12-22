@@ -1,6 +1,6 @@
 [plugin]
 name = "lane1-director"
-version = "0.1.0"
+version = "0.1.4"
 api = 1
 description = "Lane 1 person tracking and verified automatic framing for the dedicated AI scenes."
 license = "LicenseRef-Private"
@@ -20,7 +20,7 @@ capabilities = ["health"]
 
 [[tools]]
 name = "start"
-description = "Explicit operator request to start a bounded Lane 1 test. enable=false is read-only; enable=true permits dedicated AI scene crop and take. Example: {\"enable\":false,\"seconds\":30}."
+description = 'Explicit operator start with selected source ID. Use enable=false for read-only validation. Example: {"enable":false,"source":"youtube-com","seconds":30}.'
 input = "schemas/start.json"
 model_invocable = false
 
@@ -35,3 +35,4 @@ name = "stop"
 description = "Operator stop; cancels further automation writes and leaves Programme as-is. Example: {}."
 input = "schemas/empty.json"
 model_invocable = false
+
