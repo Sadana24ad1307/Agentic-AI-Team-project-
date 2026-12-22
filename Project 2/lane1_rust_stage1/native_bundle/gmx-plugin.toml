@@ -1,0 +1,37 @@
+[plugin]
+name = "lane1-director"
+version = "0.1.0"
+api = 1
+description = "Lane 1 person tracking and verified automatic framing for the dedicated AI scenes."
+license = "LicenseRef-Private"
+platforms = ["windows-x86_64"]
+placements = ["sidecar"]
+process = "singleton"
+core_scopes = ["read", "operate"]
+
+[run]
+bin = { "windows-x86_64" = "bin/lane1_service.exe" }
+
+[[provides]]
+kind = "service"
+id = "director"
+settings = "schemas/settings.json"
+capabilities = ["health"]
+
+[[tools]]
+name = "start"
+description = "Explicit operator request to start a bounded Lane 1 test. enable=false is read-only; enable=true permits dedicated AI scene crop and take. Example: {\"enable\":false,\"seconds\":30}."
+input = "schemas/start.json"
+model_invocable = false
+
+[[tools]]
+name = "status"
+description = "Read the current Lane 1 worker status, verification counts and log directory. Example: {}."
+input = "schemas/empty.json"
+annotations = { readOnlyHint = true }
+
+[[tools]]
+name = "stop"
+description = "Operator stop; cancels further automation writes and leaves Programme as-is. Example: {}."
+input = "schemas/empty.json"
+model_invocable = false

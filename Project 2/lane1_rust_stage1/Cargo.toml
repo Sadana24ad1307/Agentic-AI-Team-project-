@@ -1,0 +1,28 @@
+[package]
+name = "lane1_rust_stage1"
+version = "0.1.0"
+edition = "2021"
+
+# Deliberately standalone: do not build the GodwinMix workspace.
+[workspace]
+
+[dependencies]
+ort = { version = "=2.0.0-rc.13", default-features = false, features = ["std", "load-dynamic", "api-27"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp"] }
+sha2 = "0.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "=2.12.1", default-features = false }
+
+godwinmix-sdk = { path = "../crates/godwinmix-sdk", default-features = false, optional = true }
+
+[features]
+native-service = ["dep:godwinmix-sdk"]
+
+[[bin]]
+name = "lane1_service"
+path = "src/bin/lane1_service.rs"
+required-features = ["native-service"]
+
+[profile.dev]
+opt-level = 1
